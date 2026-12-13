@@ -5,4 +5,21 @@
 @theme {
     --color-oro: #a67c00;
     --color-oro-claro: #e6b800;
+    --animate-flotar: flotar 6s ease-in-out infinite;
+
+    @keyframes flotar {
+
+        0%,
+        100% {
+            transform: translate(0, 0) rotate(var(--giro));
+        }
+
+        33% {
+            transform: translate(var(--dx), var(--dy)) rotate(calc(var(--giro) * -1));
+        }
+
+        66% {
+            transform: translate(calc(var(--dx) * -1), calc(var(--dy) * 0.6)) rotate(calc(var(--giro) * 0.4));
+        }
+    }
 }
