@@ -2,7 +2,9 @@
 
 function alternarTema() {
     const oscuro = document.documentElement.classList.toggle('dark')
-    localStorage.setItem('tema', oscuro ? 'dark' : 'light')
+    try {
+        localStorage.setItem('tema', oscuro ? 'dark' : 'light')
+    } catch { }
 }
 
 export default function ThemeToggle() {
