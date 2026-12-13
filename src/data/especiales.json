@@ -1,0 +1,59 @@
+{
+    "0": [
+        "Neutro de la suma: x + {0} = x para todo x.",
+        "Ni primo ni compuesto.",
+        "Divisible por todo: cualquier número es divisor de {0}, porque x × {0} = {0}."
+    ],
+    "1": [
+        "Neutro del producto: {1} × x = x para todo x.",
+        "Ni primo ni compuesto.",
+        "Primero en casi todas las listas: triangulares, cuadrados, cubos, factoriales...",
+        "Único doble factorial: {0}! = {1}! = {1}."
+    ],
+    "2": [
+        "Único primo par.",
+        "Primer primo."
+    ],
+    "3": [
+        "Primer primo impar."
+    ],
+    "6": [
+        "Primer número perfecto: {6} = {1} + {2} + {3}."
+    ],
+    "8": [
+        "Primer primo elevado al segundo primo: {2} elevado a {3}.",
+        "Junto con el {9}, son los únicos números consecutivos que son potencias perfectas (Catalan–Mihăilescu)."
+    ],
+    "9": [
+        "Segundo primo elevado al primero: {3} elevado a {2}.",
+        "Junto con el {8}, son los únicos números consecutivos que son potencias perfectas (Catalan–Mihăilescu)."
+    ],
+    "24": [
+        "Único n mayor que {1} para el que la suma de los cuadrados de {1} a n es un cuadrado: la suma de los cuadrados de {1} a {24} es {70}²."
+    ],
+    "42": [
+        "Respuesta a la Gran Pregunta en La guía del autoestopista galáctico.",
+        "Es el número de Catalan de índice {5}."
+    ],
+    "73": [
+        "Único primo de Sheldon.",
+        "Es el primo número {21}, y su inverso {37} es el primo número {12}. Además, {21} es {7} × {3}, los dígitos de {73}."
+    ],
+    "137": [
+        "Su inverso es aproximadamente la constante de estructura fina: 1/{137}."
+    ],
+    "144": [
+        "Único cuadrado de Fibonacci mayor que {1}: {144} = {12}²."
+    ],
+    "561": [
+        "Primer número de Carmichael: {561} = {3} × {11} × {17}."
+    ],
+    "1729": [
+        "Número de Hardy–Ramanujan: el menor que es suma de dos cubos positivos de dos formas distintas.",
+        "{1729} = {1}³ + {12}³ = {9}³ + {10}³."
+    ],
+    "9007199254740991": [
+        "Es Number.MAX_SAFE_INTEGER: {2} elevado a {53} menos {1}.",
+        "El mayor entero que JavaScript representa con exactitud, y el mayor que acepta esta aplicación."
+    ]
+}
