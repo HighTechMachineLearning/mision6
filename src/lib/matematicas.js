@@ -19,10 +19,10 @@ export function factorizar(n) {
     return factores
 }
 
-// 'neutro' (0 y 1), 'primo' o 'compuesto'
-export function tipo(n) {
+// 'neutro' (0 y 1), 'primo' o 'compuesto'.
+// Acepta los factores ya calculados para no repetir la factorización.
+export function tipo(n, factores = factorizar(n)) {
     if (n < 2) return 'neutro'
-    const factores = factorizar(n)
     return factores.length === 1 && factores[0].exponente === 1 ? 'primo' : 'compuesto'
 }
 
@@ -47,3 +47,31 @@ export const triangular = (n) => buscarIndice(n, (k) => (k * (k + 1n)) / 2n)
 export const cuadrado = (n) => buscarIndice(n, (k) => k * k)
 export const pentagonal = (n) => buscarIndice(n, (k) => (k * (3n * k - 1n)) / 2n)
 export const cubo = (n) => buscarIndice(n, (k) => k ** 3n)
+
+// Euclides-Euler: los pares perfectos son 2^e × q, con q = 2^(e+1) − 1 primo.
+export function perfecto(factores) {
+    if (factores.length !== 2) return false
+    const [{ base: baseDos, exponente }, { base: q, exponente: exponenteQ }] = factores
+    return baseDos === 2 && exponenteQ === 1 && q === 2 ** (exponente + 1) - 1
+}
+
+// Si n es primo y n + 1 es potencia de 2, devuelve p tal que n = 2^p − 1. Si no, null.
+// Usa BigInt porque Math.log2 podría dar enteros falsos cerca de 2^53.
+export function mersenne(n, factores) {
+    if (tipo(n, factores) !== 'primo') return null
+    const siguiente = BigInt(n) + 1n
+    if ((siguiente & (siguiente - 1n)) !== 0n) return null
+    return siguiente.toString(2).length - 1
+}
+
+// Todos los k tales que k! === n. 1 → [0, 1], 0 → [], 6 → [3].
+export function factorial(n) {
+    if (n === 1) return [0, 1]
+    let producto = 1
+    let k = 1
+    while (producto < n) {
+        k++
+        producto *= k
+    }
+    return producto === n ? [k] : []
+}

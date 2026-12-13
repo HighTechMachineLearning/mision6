@@ -1,13 +1,20 @@
 import { MAX } from './numero'
-import { cubo, cuadrado, factorizar, pentagonal, tipo, triangular } from './matematicas'
+import {
+    cubo, cuadrado, factorial, factorizar, mersenne, pentagonal, perfecto, tipo, triangular,
+} from './matematicas'
 
-// Versión básica. Las propiedades opcionales se añaden en los commits 6 a 9.
+// Las propiedades opcionales de los commits 8 y 9 se añaden aquí.
 export function calcularPropiedades(n) {
+    const factores = factorizar(n)
+
     return {
         numero: n,
-        tipo: tipo(n),
+        tipo: tipo(n, factores),
         paridad: n % 2 === 0 ? 'par' : 'impar',
-        factorizacion: factorizar(n),
+        factorizacion: factores,
+        perfecto: perfecto(factores),
+        mersenne: mersenne(n, factores),
+        factorial: factorial(n),
         triangular: triangular(n),
         cuadrado: cuadrado(n),
         pentagonal: pentagonal(n),
