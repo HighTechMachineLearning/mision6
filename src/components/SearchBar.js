@@ -32,7 +32,7 @@ export default function SearchBar() {
                 placeholder="Buscar número…"
                 value={texto}
                 onChange={manejarCambio}
-                className="w-full rounded-md border border-black/30 bg-transparent px-3 py-1.5 text-center outline-none focus:border-oro dark:border-white/30 dark:focus:border-oro-claro"
+                className="w-full rounded-md border border-current/30 bg-transparent px-3 py-1.5 text-center focus-visible:border-acento"
             />
         </form>
     )

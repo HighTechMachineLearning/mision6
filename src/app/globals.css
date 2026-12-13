@@ -2,8 +2,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-    --color-oro: #a67c00;
+/* static: fuerza a emitir las variables, porque se usan abajo con var() */
+@theme static {
+    --color-oro: #8a6500;
     --color-oro-claro: #e6b800;
     --animate-flotar: flotar 6s ease-in-out infinite;
 
@@ -21,5 +22,26 @@
         66% {
             transform: translate(calc(var(--dx) * -1), calc(var(--dy) * 0.6)) rotate(calc(var(--giro) * 0.4));
         }
+    }
+}
+
+/* Color de acento: oro oscuro sobre blanco, oro claro sobre negro. */
+:root {
+    --acento: var(--color-oro);
+}
+
+.dark {
+    --acento: var(--color-oro-claro);
+}
+
+/* Genera text-acento, border-acento, hover:text-acento, shadow-acento/30... */
+@theme inline {
+    --color-acento: var(--acento);
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--acento);
+        outline-offset: 2px;
     }
 }

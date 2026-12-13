@@ -34,7 +34,7 @@ export default async function PaginaNumero({ params }) {
             <div
                 className={
                     esEspecial
-                        ? 'rounded-xl border border-oro p-6 shadow-lg shadow-oro/30 dark:border-oro-claro dark:shadow-oro-claro/30'
+                        ? 'rounded-xl border border-acento p-6 shadow-lg shadow-acento/30'
                         : ''
                 }
             >

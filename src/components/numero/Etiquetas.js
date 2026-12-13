@@ -6,7 +6,7 @@ export default function Etiquetas({ etiquetas }) {
             {etiquetas.map((etiqueta) => (
                 <li
                     key={etiqueta}
-                    className="rounded-full border border-oro px-3 py-0.5 text-sm font-semibold text-oro dark:border-oro-claro dark:text-oro-claro"
+                    className="rounded-full border border-acento px-3 py-0.5 text-sm font-semibold text-acento"
                 >
                     {etiqueta}
                 </li>

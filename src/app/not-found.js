@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { MAX, formatearNumero, parseNumero } from '@/lib/numero'
+import Enlace from '@/components/Enlace'
 
 export default function NotFound() {
     const ruta = usePathname()
@@ -20,9 +21,9 @@ export default function NotFound() {
                     ? `El mayor número que acepta esta aplicación es ${formatearNumero(MAX)}.`
                     : 'La dirección no corresponde a un número natural ni a una página de esta aplicación.'}
             </p>
-            <Link href="/" className="mt-6 inline-block underline hover:text-oro dark:hover:text-oro-claro">
+            <Enlace href="/" className="mt-6">
                 Volver al inicio
-            </Link>
+            </Enlace>
         </main>
     )
 }

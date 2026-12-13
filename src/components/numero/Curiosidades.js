@@ -4,7 +4,7 @@ export default function Curiosidades({ datos }) {
     if (!datos || datos.length === 0) return null
 
     return (
-        <section aria-labelledby="titulo-curiosidades" className="mt-8 border-t border-black/15 pt-6 dark:border-white/15">
+        <section aria-labelledby="titulo-curiosidades" className="mt-8 border-t border-current/15 pt-6">
             <h2 id="titulo-curiosidades" className="text-xl font-semibold">
                 Datos curiosos
             </h2>

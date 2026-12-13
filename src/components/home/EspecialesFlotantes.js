@@ -35,7 +35,7 @@ export default function EspecialesFlotantes({ numeros, lado }) {
 
     return (
         <ul
-            className={`flex flex-wrap justify-center gap-x-6 gap-y-4 text-2xl font-semibold lg:absolute lg:inset-y-0 lg:block lg:w-[calc((100%-34rem)/2)] lg:text-lg xl:text-2xl ${posicionLado}`}
+            className={`flex flex-wrap justify-center gap-x-6 gap-y-4 text-2xl font-semibold lg:pointer-events-none lg:absolute lg:inset-y-0 lg:block lg:w-[calc((100%-34rem)/2)] lg:text-lg xl:text-2xl ${posicionLado}`}
         >
             {numeros.map((numero, indice) => {
                 const { posicion, movimiento } = parametros(indice, numeros.length, lado)
@@ -47,9 +47,9 @@ export default function EspecialesFlotantes({ numeros, lado }) {
                     >
                         <span
                             style={movimiento}
-                            className="inline-block motion-safe:lg:animate-flotar"
+                            className="inline-block motion-safe:lg:animate-flotar lg:pointer-events-auto"
                         >
-                            <NumeroLink numero={numero} className="text-oro dark:text-oro-claro" />
+                            <NumeroLink numero={numero} className="text-acento" />
                         </span>
                     </li>
                 )

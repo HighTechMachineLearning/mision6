@@ -1,5 +1,7 @@
 'use client'
 
+import Boton from './Boton'
+
 function alternarTema() {
     const oscuro = document.documentElement.classList.toggle('dark')
     try {
@@ -9,11 +11,10 @@ function alternarTema() {
 
 export default function ThemeToggle() {
     return (
-        <button
-            type="button"
+        <Boton
             onClick={alternarTema}
             aria-label="Cambiar entre modo claro y oscuro"
-            className="rounded-md border border-black/30 p-2 hover:border-oro hover:text-oro dark:border-white/30 dark:hover:border-oro-claro dark:hover:text-oro-claro"
+            className="p-2"
         >
             {/* Luna: visible en modo claro */}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-current dark:hidden">
@@ -29,6 +30,6 @@ export default function ThemeToggle() {
                     strokeLinecap="round"
                 />
             </svg>
-        </button>
+        </Boton>
     )
 }
