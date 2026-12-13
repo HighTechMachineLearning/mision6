@@ -75,3 +75,23 @@ export function factorial(n) {
     }
     return producto === n ? [k] : []
 }
+
+// Todas las formas n = base^exponente con base ≥ 2 y exponente ≥ 2, ordenadas por exponente.
+// 64 → [{8,2}, {4,3}, {2,6}]. Para n < 4 devuelve [].
+export function potenciasPerfectas(n) {
+    if (n < 4) return []
+    const objetivo = BigInt(n)
+    const formas = []
+    const maxExponente = Math.floor(Math.log2(n))
+
+    for (let exponente = 2; exponente <= maxExponente; exponente++) {
+        const aproximada = Math.round(n ** (1 / exponente))
+        // La raíz en coma flotante puede fallar por 1: se comprueba con BigInt.
+        for (const base of [aproximada - 1, aproximada, aproximada + 1]) {
+            if (base >= 2 && BigInt(base) ** BigInt(exponente) === objetivo) {
+                formas.push({ base, exponente })
+            }
+        }
+    }
+    return formas
+}
