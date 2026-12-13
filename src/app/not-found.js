@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { MAX, parseNumero } from '../lib/numero'
+import { MAX, formatearNumero, parseNumero } from '@/lib/numero'
 
 export default function NotFound() {
     const ruta = usePathname()
@@ -17,7 +17,7 @@ export default function NotFound() {
             </h1>
             <p className="mt-4">
                 {esDemasiadoGrande
-                    ? `El mayor número que acepta esta aplicación es ${MAX.toLocaleString('es-ES')}.`
+                    ? `El mayor número que acepta esta aplicación es ${formatearNumero(MAX)}.`
                     : 'La dirección no corresponde a un número natural ni a una página de esta aplicación.'}
             </p>
             <Link href="/" className="mt-6 inline-block underline hover:text-oro dark:hover:text-oro-claro">

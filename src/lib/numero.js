@@ -19,3 +19,10 @@ export function parseNumero(segmento) {
 
     return { tipo: 'ok', valor }
 }
+
+// 1234567 → "1 234 567". Con menos de siete cifras no se agrupa.
+export function formatearNumero(numero) {
+    const texto = String(numero)
+    if (texto.length < 7) return texto
+    return texto.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+}

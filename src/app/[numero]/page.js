@@ -1,6 +1,10 @@
 import { notFound, redirect } from 'next/navigation'
 import { parseNumero } from '../../lib/numero'
 import { obtenerPropiedades } from '@/lib/servicios/numeros'
+import Factorizacion from '@/components/numero/Factorizacion'
+import NumeroGrande from '@/components/numero/NumeroGrande'
+import PropiedadesBasicas from '@/components/numero/PropiedadesBasicas'
+import Vecinos from '@/components/numero/Vecinos'
 
 export default async function PaginaNumero({ params }) {
     const { numero: segmento } = await params
@@ -15,6 +19,12 @@ export default async function PaginaNumero({ params }) {
     const propiedades = await obtenerPropiedades(valor)
 
     return (
-        <h1 className="text-center text-8xl font-bold">{propiedades.numero}</h1>
+        <>
+            <Vecinos anterior={propiedades.anterior} siguiente={propiedades.siguiente}>
+                <NumeroGrande numero={propiedades.numero} />
+            </Vecinos>
+            <Factorizacion numero={propiedades.numero} factores={propiedades.factorizacion} />
+            <PropiedadesBasicas tipo={propiedades.tipo} paridad={propiedades.paridad} />
+        </>
     )
 }
