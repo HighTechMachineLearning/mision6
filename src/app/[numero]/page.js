@@ -5,6 +5,7 @@ import Factorizacion from '@/components/numero/Factorizacion'
 import NumeroGrande from '@/components/numero/NumeroGrande'
 import PropiedadesBasicas from '@/components/numero/PropiedadesBasicas'
 import Vecinos from '@/components/numero/Vecinos'
+import PropiedadesOpcionales from '@/components/numero/PropiedadesOpcionales'
 
 export default async function PaginaNumero({ params }) {
     const { numero: segmento } = await params
@@ -25,6 +26,7 @@ export default async function PaginaNumero({ params }) {
             </Vecinos>
             <Factorizacion numero={propiedades.numero} factores={propiedades.factorizacion} />
             <PropiedadesBasicas tipo={propiedades.tipo} paridad={propiedades.paridad} />
+            <PropiedadesOpcionales propiedades={propiedades} />
         </>
     )
 }

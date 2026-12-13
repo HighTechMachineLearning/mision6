@@ -25,3 +25,25 @@ export function tipo(n) {
     const factores = factorizar(n)
     return factores.length === 1 && factores[0].exponente === 1 ? 'primo' : 'compuesto'
 }
+
+// Busca k tal que f(k) === n, con f estrictamente creciente. Devuelve k o null.
+// Usa BigInt para no perder precisión cerca de 2^53.
+function buscarIndice(n, f) {
+    const objetivo = BigInt(n)
+    let bajo = 0n
+    let alto = 2n ** 28n
+
+    while (bajo <= alto) {
+        const medio = (bajo + alto) / 2n
+        const valor = f(medio)
+        if (valor === objetivo) return Number(medio)
+        if (valor < objetivo) bajo = medio + 1n
+        else alto = medio - 1n
+    }
+    return null
+}
+
+export const triangular = (n) => buscarIndice(n, (k) => (k * (k + 1n)) / 2n)
+export const cuadrado = (n) => buscarIndice(n, (k) => k * k)
+export const pentagonal = (n) => buscarIndice(n, (k) => (k * (3n * k - 1n)) / 2n)
+export const cubo = (n) => buscarIndice(n, (k) => k ** 3n)
