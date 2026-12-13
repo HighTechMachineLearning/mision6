@@ -1,6 +1,6 @@
 import { MAX } from './numero'
 import {
-    cubo, cuadrado, factorial, factorizar, mersenne, pentagonal, perfecto, potenciasPerfectas, tipo, triangular,
+    combinatorios, cubo, cuadrado, factorial, factorizar, mersenne, pentagonal, perfecto, potenciasPerfectas, tipo, triangular,
 } from './matematicas'
 
 // Las propiedades opcionales de los commits 8 y 9 se añaden aquí.
@@ -16,6 +16,7 @@ export function calcularPropiedades(n) {
         mersenne: mersenne(n, factores),
         factorial: factorial(n),
         potenciasPerfectas: potenciasPerfectas(n),
+        combinatorios: combinatorios(n),
         triangular: triangular(n),
         cuadrado: cuadrado(n),
         pentagonal: pentagonal(n),

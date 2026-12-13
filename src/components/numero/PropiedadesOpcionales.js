@@ -10,7 +10,7 @@ const FIGURADOS = [
 
 // Devuelve [{ clave, contenido }] solo con las propiedades que el número tiene.
 function listarPresentes(propiedades) {
-    const { perfecto, mersenne, factorial, potenciasPerfectas } = propiedades
+    const { perfecto, mersenne, factorial, potenciasPerfectas, combinatorios } = propiedades
 
     const iniciales = [
         perfecto && { clave: 'perfecto', contenido: 'Perfecto' },
@@ -48,6 +48,20 @@ function listarPresentes(propiedades) {
                             <sup>
                                 <NumeroLink numero={exponente} />
                             </sup>
+                        </Fragment>
+                    ))}
+                </>
+            ),
+        },
+        combinatorios?.length > 0 && {
+            clave: 'combinatorios',
+            contenido: (
+                <>
+                    Combinatorio:{' '}
+                    {combinatorios.map(({ a, k }, indice) => (
+                        <Fragment key={`${a}-${k}`}>
+                            {indice > 0 && ', '}
+                            C(<NumeroLink numero={a} />, <NumeroLink numero={k} />)
                         </Fragment>
                     ))}
                 </>

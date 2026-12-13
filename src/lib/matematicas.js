@@ -95,3 +95,39 @@ export function potenciasPerfectas(n) {
     }
     return formas
 }
+
+// C(a, k) con BigInt. Se corta en cuanto el resultado supera el límite, para no calcular de más.
+// Cada paso es exacto: resultado pasa de C(a-k+i-1, i-1) a C(a-k+i, i).
+function combinacion(a, k, limite) {
+    let resultado = 1n
+    for (let i = 1n; i <= k; i++) {
+        resultado = (resultado * (a - k + i)) / i
+        if (resultado > limite) return resultado
+    }
+    return resultado
+}
+
+// Todas las formas n = C(a, k) con 2 ≤ k ≤ a/2, ordenadas por k.
+// 120 → [{a:16,k:2}, {a:10,k:3}]. Para n < 6 devuelve [].
+export function combinatorios(n) {
+    const objetivo = BigInt(n)
+    const formas = []
+
+    // C(2k, k) es el menor valor posible con ese k, y crece con k.
+    for (let k = 2n; combinacion(2n * k, k, objetivo) <= objetivo; k++) {
+        // Para k fijo, C(a, k) crece con a (a ≥ 2k): búsqueda binaria.
+        let bajo = 2n * k
+        let alto = objetivo
+        while (bajo <= alto) {
+            const medio = (bajo + alto) / 2n
+            const valor = combinacion(medio, k, objetivo)
+            if (valor === objetivo) {
+                formas.push({ a: Number(medio), k: Number(k) })
+                break
+            }
+            if (valor < objetivo) bajo = medio + 1n
+            else alto = medio - 1n
+        }
+    }
+    return formas
+}
