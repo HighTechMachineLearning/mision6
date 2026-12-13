@@ -1,4 +1,5 @@
 import './globals.css'
+import Toolbar from '../components/Toolbar'
 
 export const metadata = {
     title: 'Números naturales',
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
                 <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
             </head>
             <body className="min-h-screen bg-white text-black antialiased dark:bg-black dark:text-white">
+                <Toolbar />
                 {children}
             </body>
         </html>
